@@ -12,6 +12,31 @@
 
 vim.diagnostic.config({ virtual_text = true })
 
+-- Built-in completion (nvim 0.12+)
+-- 'autocomplete' pops the menu as you type; "o" pulls from omnifunc (LSP)
+vim.o.autocomplete = true
+vim.o.complete = "o,.^5,w^5,b^5"
+vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+
+-- No autocomplete in Snacks picker / vim.ui.input prompts
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "snacks_picker_input", "snacks_input" },
+	callback = function(ev)
+		vim.bo[ev.buf].autocomplete = false
+	end,
+})
+
+vim.keymap.set("i", "<Tab>", function() return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>" end, { expr = true })
+vim.keymap.set("i", "<S-Tab>", function() return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>" end, { expr = true })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(ev)
+		-- No autotrigger: 'autocomplete' handles popping the menu.
+		-- Enabling gives snippet expansion / auto-imports on <C-y> accept.
+		vim.lsp.completion.enable(true, ev.data.client_id, ev.buf)
+	end,
+})
+
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
 vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
 vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action)
