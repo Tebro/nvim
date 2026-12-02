@@ -29,6 +29,10 @@
       "rev": "d2d6923c9b9e0e43f0b9b566f261a8b1ae016540",
       "src": "https://github.com/rmagatti/goto-preview"
     },
+    "hackerman.nvim": {
+      "rev": "d7699ce7639686b8f3a5ae108b496a32ee5c076d",
+      "src": "https://github.com/bjarneo/hackerman.nvim"
+    },
     "iron.nvim": {
       "rev": "5e73b979e83b959b0965cf75ec8ee324afaf3d34",
       "src": "https://github.com/Vigemus/iron.nvim"
