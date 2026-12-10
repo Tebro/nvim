@@ -1,7 +1,7 @@
 vim.pack.add({"https://github.com/nvim-lualine/lualine.nvim" })
 
 require("lualine").setup({
-	extensions = { "lazy", "fugitive", "mason", "aerial", "oil", "quickfix", "toggleterm" },
+	extensions = { "fugitive", "mason", "aerial", "oil", "quickfix", "toggleterm" },
 	winbar = {
 		lualine_a = {},
 		lualine_b = {},
